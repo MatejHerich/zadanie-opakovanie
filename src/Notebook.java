@@ -6,6 +6,19 @@ public class Notebook extends Zariadenie{
         this.pamat = pamat;
         this.graf = graf;
     }
+
+    public int getPamat(){
+        return pamat;
+    }
+    public String getGraf(){
+        return graf;
+    }
+    public void setPamat(int pamat){
+        this.pamat = pamat;
+    }
+    public void setGraf(String graf){
+        this.graf = graf;
+    }
     }
 
 

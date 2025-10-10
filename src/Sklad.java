@@ -25,6 +25,10 @@ public class Sklad {
         return false;
     }
 
+    public PolozkaSkladu getPolozkaSkladu(String polozka) {
+        return sklad.get(polozka);
+    }
+
 
 
 

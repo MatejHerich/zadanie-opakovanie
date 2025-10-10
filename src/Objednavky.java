@@ -3,24 +3,20 @@ import java.io.FileWriter;
 
 public class Objednavky {
     private static int pocet = 0;
-    private String zakaznik;
+    private Zakaznik zakaznik;
     private int id;
     private Sklad sklad;
     private double celkova_cena;
     private double zlava;
     private BufferedWriter br;
 
-    public Objednavky(String zakaznik, Sklad sklad) {
-        this.zakaznik = zakaznik;
+    public Objednavky(Zakaznik zakaznik, Sklad sklad) {
+        setZakaznik(zakaznik);
         pocet++;
         this.id = pocet;
-        this.sklad = sklad;
+        setSklad(sklad);
         this.celkova_cena = 0.0;
-        String cif_sucet = Integer.toString(pocet);
-        for(int i=0;i<cif_sucet.length();i++){
-            zlava += Character.getNumericValue(cif_sucet.charAt(i));
-        }
-        zlava = zlava/100;
+        zlava = vypocetZlavy();
         try{
             br = new BufferedWriter(new FileWriter("objednavky.csv"));
             br.write("Polozka,Pocet_ks,Celkova_cena");
@@ -33,7 +29,7 @@ public class Objednavky {
     public void pridajPolozky(Zariadenie polozka,int pocet_ks) {
         String meno = polozka.getClass().getSimpleName();
        boolean vys =  sklad.vykup(meno,pocet_ks);
-       if(vys){
+       if((vys)&&(zakaznik.getUcet().vyber(polozka.getCena()*pocet_ks))){
            try {
                br.write( meno + "," + pocet_ks + "," + polozka.getCena() * pocet_ks);
                br.newLine();
@@ -52,6 +48,32 @@ public class Objednavky {
             System.out.println(e);
         }
     }
+
+    public Zakaznik getZakaznik() {
+        return zakaznik;
+    }
+    public void setZakaznik(Zakaznik zakaznik) {
+        this.zakaznik = zakaznik;
+    }
+    public int getId() {
+        return id;
+    }
+    public Sklad getSklad() {
+        return sklad;
+    }
+    public void setSklad(Sklad sklad) {
+        this.sklad = sklad;
+    }
+    public double getCelkova_cena() {
+        return celkova_cena;
+    }
+    private double vypocetZlavy(){
+        String cif_sucet = Integer.toString(pocet);
+        for(int i=0;i<cif_sucet.length();i++){
+            zlava += Character.getNumericValue(cif_sucet.charAt(i));
+        }return zlava/100;
+    };
+
 
 
 

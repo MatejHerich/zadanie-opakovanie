@@ -2,13 +2,17 @@ public class PolozkaSkladu {
     private int pocet;
 
     public PolozkaSkladu(int pocet) {
-        if(pocet < 0)
-            throw new RuntimeException("Chybný vstup");
-        this.pocet = pocet;
+        setPocet(pocet);
     }
 
     public int getPocet() {
         return pocet;
+    }
+
+    public void setPocet(int pocet) {
+        if(pocet < 0)
+            throw new RuntimeException("Chybný vstup");
+        this.pocet = pocet;
     }
 
     public void odpocet(int pocet) {

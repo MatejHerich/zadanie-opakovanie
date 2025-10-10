@@ -7,20 +7,11 @@ public class Zariadenie {
     private double cena;
 
     public Zariadenie(String znacka, String model, int prikon, int rok_vyroby, double cena) {
-        this.znacka = znacka;
-        this.model = model;
-        if((prikon>=1)&&(prikon<=1000))
-            this.prikon = prikon;
-        else
-            this.prikon = 50;
-        if((rok_vyroby>=1900)&&(rok_vyroby<=2025))
-            this.rok_vyroby = rok_vyroby;
-        else
-            this.rok_vyroby = 2020;
-        if(cena>0)
-            this.cena = cena;
-        else
-            this.cena = 1.0;
+        setZnacka(znacka);
+        setModel(model);
+        setPrikon(prikon);
+        setRok_vyroby(rok_vyroby);
+        setCena(cena);
     }
 
     public void vypocetVeku(){
@@ -33,5 +24,32 @@ public class Zariadenie {
 
     public double getCena() {
         return cena;
+    }
+    public String getTyp() {return typ;}
+    public String getZnacka() {return znacka;}
+    public String getModel() {return model;}
+    public int getPrikon() {return prikon;}
+    public int getRok_vyroby() {return rok_vyroby;}
+
+    public void setCena(double cena) {
+        if(cena>0)
+            this.cena = cena;
+        else
+            this.cena = 1.0;
+    }
+    public void setTyp(String typ) {this.typ = typ;}
+    public void setModel(String model) {this.model = model;}
+    public void setPrikon(int prikon) {
+        if((prikon>=1)&&(prikon<=1000))
+            this.prikon = prikon;
+        else
+            this.prikon = 50;
+    }
+    public void setZnacka(String znacka) {this.znacka = znacka;}
+    public void setRok_vyroby(int rok_vyroby) {
+        if((rok_vyroby>=1900)&&(rok_vyroby<=2025))
+            this.rok_vyroby = rok_vyroby;
+        else
+            this.rok_vyroby = 2020;
     }
 }
