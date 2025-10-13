@@ -1,13 +1,13 @@
 public class Zakaznik {
     private String meno;
-    private static int cislo_zakaznika = 0;
-    private int cislo;
+    private static int pocitadlo = 0;
+    private int cislo_zakaznika;
     private BankovyUcet ucet;
 
     public Zakaznik(String meno) {
         setMeno(meno);
-        cislo_zakaznika++;
-        this.cislo = cislo_zakaznika;
+        pocitadlo++;
+        this.cislo_zakaznika = pocitadlo;
     }
 
     public String toString(){
@@ -26,4 +26,5 @@ public class Zakaznik {
     public BankovyUcet getUcet(){
         return this.ucet;
     }
+
 }

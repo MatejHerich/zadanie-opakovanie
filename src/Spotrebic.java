@@ -22,4 +22,9 @@ public class Spotrebic extends Zariadenie{
         else
             this.kap = 10;
     }
+    public String toString() {
+        return super.toString() +
+                ", typ='" + typ + '\'' +
+                ", kapacita=" + kap + " l";
+    }
 }

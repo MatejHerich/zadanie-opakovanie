@@ -22,5 +22,10 @@ public class Smartfone extends Zariadenie{
     public void setPatg(boolean patg){
         this.patg = patg;
     }
+    public String toString() {
+        return super.toString() +
+                ", pamäť=" + pamat + " GB" +
+                ", podpora 5G=" + (patg ? "áno" : "nie");
+    }
 }
 

@@ -52,4 +52,14 @@ public class Zariadenie {
         else
             this.rok_vyroby = 2020;
     }
+    public String toString(){
+        return "Zariadenie {" +
+                "typ='" + typ + '\'' +
+                ", znacka='" + znacka + '\'' +
+                ", model='" + model + '\'' +
+                ", prikon=" + prikon + " W" +
+                ", rok_vyroby=" + rok_vyroby +
+                ", cena=" + cena + " €" +
+                '}';
+    }
 }

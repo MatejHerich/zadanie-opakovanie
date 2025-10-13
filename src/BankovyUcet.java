@@ -61,4 +61,7 @@ public class BankovyUcet {
         vypis_uctu += "Aktuálny stav vášho účtu: "+this.stav_uctu+" EUR \n";
         return vypis_uctu;
     }
+    public String toString(){
+        return getVypis_uctu();
+    }
 }

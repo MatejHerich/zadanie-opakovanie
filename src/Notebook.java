@@ -19,6 +19,9 @@ public class Notebook extends Zariadenie{
     public void setGraf(String graf){
         this.graf = graf;
     }
+    public String toString(){
+        return super.toString() + "\nPamat: " + pamat + "\nGraf: " + graf;
+    }
     }
 
 

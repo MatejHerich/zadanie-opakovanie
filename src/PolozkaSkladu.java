@@ -19,4 +19,8 @@ public class PolozkaSkladu {
         this.pocet -= pocet;
     }
 
+    public String toString() {
+        return "počet kusov: " + pocet;
+    }
+
 }
